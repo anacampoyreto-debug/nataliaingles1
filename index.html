@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connecting Cultures · Ultimate Exam Camp</title>
+<style>
+:root{
+  --bg:#0f172a;--card:#111827;--card2:#1f2937;--accent:#f97316;--accent2:#facc15;--ok:#22c55e;--bad:#ef4444;--text:#f8fafc;--muted:#cbd5e1;--blue:#38bdf8;--purple:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top,#1e293b,#020617 70%);color:var(--text)}
+header{padding:24px;text-align:center;background:linear-gradient(135deg,#ef4444,#f97316,#facc15);color:#111827;position:sticky;top:0;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+header h1{margin:0;font-size:clamp(1.6rem,4vw,3rem)}
+header p{margin:8px 0 0;font-weight:700}
+.container{max-width:1200px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,rgba(31,41,55,.98),rgba(17,24,39,.98));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.stat{background:#0b1220;border-radius:18px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,.1)}
+.stat h2{margin:0;font-size:2rem;color:var(--accent2)}
+.stat p{margin:4px 0 0;color:var(--muted)}
+.menu button,.modebtn{width:100%;min-height:72px;text-align:left;font-weight:800}
+button{border:0;background:linear-gradient(135deg,#f97316,#ef4444);color:white;padding:12px 16px;border-radius:14px;margin:6px;cursor:pointer;font-size:1rem;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,.25);transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+button.secondary{background:#334155}.ghost{background:transparent;border:1px solid rgba(255,255,255,.25)}
+button.ok{background:linear-gradient(135deg,#16a34a,#22c55e)} button.bad{background:linear-gradient(135deg,#dc2626,#ef4444)}
+.question{font-size:1.25rem;line-height:1.45;margin:12px 0 14px}.small{font-size:.95rem;color:var(--muted)}
+.feedback{margin:14px 0;padding:14px;border-radius:16px;background:#0b1220;border-left:6px solid #64748b}.correct{border-color:var(--ok);color:#dcfce7}.wrong{border-color:var(--bad);color:#fee2e2}.hint{border-color:var(--blue);color:#e0f2fe}
+.hidden{display:none}.tag{display:inline-block;background:#334155;color:#fff;border-radius:999px;padding:6px 10px;margin:4px;font-size:.85rem}.pill{background:#f97316;color:white}
+.progress{height:18px;background:#334155;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15,#f97316);transition:.3s}
+input,textarea,select{width:100%;padding:13px;border-radius:14px;border:1px solid #475569;background:#020617;color:white;font-size:1rem;margin:8px 0}textarea{min-height:160px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:18px 0}.mini{font-size:.9rem}.gold{color:var(--accent2)}.blue{color:var(--blue)}.purple{color:var(--purple)}
+.timer{font-size:1.4rem;color:#facc15;font-weight:900}.list{line-height:1.8}.kbd{font-family:monospace;background:#020617;border:1px solid #475569;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌍 CONNECTING CULTURES · ULTIMATE EXAM CAMP</h1>
+  <p>Vocabulary + Grammar · Passive Voice · Real Exam Mode · Feedback inmediato</p>
+</header>
+<div class="container">
+  <section class="grid">
+    <div class="stat"><h2 id="score">0</h2><p>Puntos</p></div>
+    <div class="stat"><h2 id="streak">0</h2><p>Racha</p></div>
+    <div class="stat"><h2 id="attempts">0</h2><p>Intentos</p></div>
+    <div class="stat"><h2 id="level">Starter</h2><p>Nivel</p></div>
+  </section>
+  <div class="card">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small">Objetivo: hacer muchas decisiones rápidas. Si falla, el error se guarda y vuelve a salir en “Error Revenge”.</p>
+  </div>
+
+  <section class="card menu" id="home">
+    <h2>🚀 Elige entrenamiento</h2>
+    <div class="grid">
+      <button onclick="openMode('vocabMC')">1) Vocabulary Multiple Choice<br><span class="small">Cultura, diversidad, pueblos indígenas, migración, tradiciones.</span></button>
+      <button onclick="openMode('vocabWrite')">2) Vocabulary Writing<br><span class="small">Traducción inversa: español → inglés.</span></button>
+      <button onclick="openMode('gap')">3) Vocabulary Gap Fill<br><span class="small">Completar frases de examen.</span></button>
+      <button onclick="openMode('passiveMC')">4) Passive Voice Master<br><span class="small">is/are/was/were + participio.</span></button>
+      <button onclick="openMode('transform')">5) Transform to Passive<br><span class="small">People speak… → … is spoken.</span></button>
+      <button onclick="openMode('error')">6) Error Detector<br><span class="small">Detectar fallos típicos.</span></button>
+      <button onclick="openMode('mixed')">7) Mixed Fast Round<br><span class="small">Vocabulario + gramática mezclado.</span></button>
+      <button onclick="openMode('exam')">8) Real Exam Mode<br><span class="small">10 exámenes autocorregibles.</span></button>
+      <button onclick="openMode('revenge')">9) Error Revenge<br><span class="small">Repetición de lo fallado.</span></button>
+      <button onclick="openMode('cheatsheet')">10) Chuleta inteligente<br><span class="small">Resumen de emergencia antes del lunes.</span></button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="trainer">
+    <button class="ghost" onclick="goHome()">⬅ Volver al menú</button>
+    <h2 id="modeTitle">Training</h2>
+    <div id="timer" class="timer hidden">00:00</div>
+    <div class="question" id="qBox"></div>
+    <div id="optionsBox"></div>
+    <div id="inputBox" class="hidden">
+      <input id="answerInput" placeholder="Escribe tu respuesta aquí" onkeydown="if(event.key==='Enter')checkInput()" />
+      <button onclick="checkInput()">CHECK</button>
+    </div>
+    <div id="writingBox" class="hidden">
+      <textarea id="writingInput" placeholder="Escribe aquí tu respuesta..."></textarea>
+      <button onclick="checkWriting()">CORREGIR CON CHECKLIST</button>
+    </div>
+    <div class="feedback hint" id="feedback">Pulsa una opción o escribe la respuesta.</div>
+    <button class="secondary" onclick="nextQuestion()">NEXT ➜</button>
+  </section>
+
+  <section class="card hidden" id="cheat">
+    <button class="ghost" onclick="goHome()">⬅ Volver al menú</button>
+    <h2>🧠 Chuleta inteligente de Natalia</h2>
+    <div class="two">
+      <div class="card">
+        <h3>🌍 Vocabulario esencial</h3>
+        <p class="list" id="vocabList"></p>
+      </div>
+      <div class="card">
+        <h3>⚡ Passive Voice</h3>
+        <p><b>Fórmula:</b> subject + be + past participle</p>
+        <p><b>Present:</b> is/are + participle</p>
+        <p><b>Past:</b> was/were + participle</p>
+        <p><b>Modal:</b> can/must/should + be + participle</p>
+        <hr>
+        <p>People speak English. ➜ English is spoken.</p>
+        <p>People built the monument. ➜ The monument was built.</p>
+        <p>People must protect traditions. ➜ Traditions must be protected.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+let score=Number(localStorage.getItem('cc_score')||0), streak=Number(localStorage.getItem('cc_streak')||0), attempts=Number(localStorage.getItem('cc_attempts')||0), current=null, mode='', examCount=0, timerInt=null, timeLeft=0;
+let mistakes=JSON.parse(localStorage.getItem('cc_mistakes')||'[]');
+const vocab=[
+ ['heritage','patrimonio cultural','Culture','HE-ri-tich','Cultural heritage must be protected.'],['customs','costumbres','Culture','KAS-toms','Every country has different customs.'],['traditions','tradiciones','Culture','tra-DI-shons','Traditions are celebrated every year.'],['beliefs','creencias','Culture','bi-LIIFS','People have different beliefs.'],['values','valores','Culture','VA-lius','Respect is an important value.'],['identity','identidad','Culture','ai-DEN-ti-ti','Language is part of our identity.'],['diversity','diversidad','Culture','dai-VER-si-ti','Cultural diversity makes society richer.'],['multicultural','multicultural','Culture','mal-ti-KAL-cha-ral','London is a multicultural city.'],['background','origen/contexto','Culture','BAK-graund','Students come from different backgrounds.'],['community','comunidad','Culture','ko-MIU-ni-ti','A community shares traditions.'],
+ ['indigenous','indígena','Indigenous cultures','in-DI-yi-nas','Indigenous people protect their traditions.'],['tribe','tribu','Indigenous cultures','traib','The tribe has its own language.'],['ancestors','antepasados','Indigenous cultures','AN-ses-tors','Our ancestors transmitted stories.'],['native','nativo','Indigenous cultures','NEI-tiv','Native languages are important.'],['endangered language','lengua en peligro','Language','en-DEIN-yerd LAN-guich','An endangered language may disappear.'],['minority language','lengua minoritaria','Language','mai-NO-ri-ti LAN-guich','Welsh is a minority language.'],['mother tongue','lengua materna','Language','MA-dher tang','My mother tongue is Spanish.'],['bilingual','bilingüe','Language','bai-LIN-gual','Some students are bilingual.'],['dialect','dialecto','Language','DAI-a-lekt','A dialect is a variety of a language.'],['oral tradition','tradición oral','Language','O-ral tra-DI-shon','Stories are passed through oral tradition.'],
+ ['prejudice','prejuicio','Society','PRE-yu-dis','Prejudice is unfair.'],['stereotype','estereotipo','Society','STE-ri-o-taip','A stereotype is a fixed idea.'],['discrimination','discriminación','Society','dis-kri-mi-NEI-shon','Discrimination must be stopped.'],['racism','racismo','Society','REI-si-zem','Racism is a serious problem.'],['tolerance','tolerancia','Society','TO-le-rans','Tolerance helps people live together.'],['respect','respeto','Society','ris-PEKT','Respect is essential.'],['equality','igualdad','Society','i-KWO-li-ti','Equality means fair treatment.'],['fair','justo','Society','feer','This rule is fair.'],['unfair','injusto','Society','an-FEER','Discrimination is unfair.'],['rights','derechos','Society','raits','Human rights must be respected.'],
+ ['slavery','esclavitud','History','SLEI-va-ri','Slavery was abolished.'],['colonisation','colonización','History','ko-lo-nai-ZEI-shon','Colonisation changed many cultures.'],['migration','migración','History','mai-GREI-shon','Migration creates multicultural societies.'],['immigrant','inmigrante','History','I-mi-grant','An immigrant moves to another country.'],['refugee','refugiado','History','re-fiu-YI','A refugee escapes from danger.'],['settler','colono','History','SE-tler','Settlers arrived in new lands.'],['border','frontera','History','BOR-der','A border separates countries.'],['roots','raíces','History','ruts','People often search for their roots.'],
+ ['landmark','lugar emblemático','Places','LAND-mark','The Alhambra is a famous landmark.'],['monument','monumento','Places','MO-nu-ment','The monument was built centuries ago.'],['temple','templo','Places','TEM-pel','The temple is visited by tourists.'],['museum','museo','Places','miu-ZI-em','The museum is open every day.'],['castle','castillo','Places','KA-sel','The castle was restored.'],['ruins','ruinas','Places','RU-ins','The ruins are very old.'],['tourist attraction','atracción turística','Places','TU-ris a-TRAK-shon','It is a popular tourist attraction.'],['sacred place','lugar sagrado','Places','SEI-krid pleis','It is a sacred place.'],
+ ['celebrate','celebrar','Verbs','SE-le-breit','People celebrate festivals.'],['preserve','preservar','Verbs','pri-SERV','We should preserve traditions.'],['protect','proteger','Verbs','pro-TEKT','Languages must be protected.'],['respect','respetar','Verbs','ris-PEKT','We must respect other cultures.'],['share','compartir','Verbs','sher','People share stories.'],['pass down','transmitir','Verbs','pas daun','Traditions are passed down.'],['influence','influir','Verbs','IN-flu-ens','Culture can influence behaviour.'],['adapt','adaptarse','Verbs','a-DAPT','People adapt to new cultures.'],['belong','pertenecer','Verbs','bi-LONG','People need to belong.'],['disappear','desaparecer','Verbs','dis-a-PIER','Some languages disappear.']
+];
+const passiveBases=[
+ ['People speak English all over the world.','English is spoken all over the world.','speak','spoken'],['People celebrate traditions every year.','Traditions are celebrated every year.','celebrate','celebrated'],['People protect endangered languages.','Endangered languages are protected.','protect','protected'],['People preserve cultural heritage.','Cultural heritage is preserved.','preserve','preserved'],['People visit the monument every summer.','The monument is visited every summer.','visit','visited'],['People build temples in sacred places.','Temples are built in sacred places.','build','built'],['People tell stories to children.','Stories are told to children.','tell','told'],['People pass down customs from generation to generation.','Customs are passed down from generation to generation.','pass down','passed down'],['People respect human rights.','Human rights are respected.','respect','respected'],['People use different languages in multicultural cities.','Different languages are used in multicultural cities.','use','used'],['People made traditional clothes by hand.','Traditional clothes were made by hand.','make','made'],['People discovered the ruins years ago.','The ruins were discovered years ago.','discover','discovered'],['People wrote the article in English.','The article was written in English.','write','written'],['People founded the city centuries ago.','The city was founded centuries ago.','found','founded'],['People must protect minority languages.','Minority languages must be protected.','protect','protected'],['People should respect cultural diversity.','Cultural diversity should be respected.','respect','respected'],['People can learn traditions at school.','Traditions can be learned at school.','learn','learned'],['People will organise a cultural festival.','A cultural festival will be organised.','organise','organised']
+];
+const gaps=[
+ ['Cultural ___ must be protected.','heritage','patrimonio cultural'],['An ___ language may disappear.','endangered','en peligro'],['We should respect different ___.','customs','costumbres'],['A fixed idea about a group is a ___.','stereotype','estereotipo'],['___ people have their own traditions.','indigenous','indígenas'],['Human ___ must be respected.','rights','derechos'],['A ___ is a person who moves to another country.','immigrant','inmigrante'],['The Alhambra is a famous ___.','landmark','lugar emblemático'],['Stories are passed down through oral ___.','tradition','tradición'],['___ is unfair treatment.','Discrimination','discriminación'],['A person who escapes danger can be a ___.','refugee','refugiado'],['People from different backgrounds create a ___ society.','multicultural','multicultural'],['A ___ language is spoken by a small group.','minority','minoritaria'],['A castle, a temple or a museum can be a tourist ___.','attraction','atracción'],['People often search for their cultural ___.','roots','raíces']
+];
+const errors=[
+ ['Languages is protected.','Languages are protected.','Languages = plural, so we need ARE + past participle.'],['English are spoken worldwide.','English is spoken worldwide.','English = singular language, so IS + spoken.'],['Traditions are celebrate every year.','Traditions are celebrated every year.','Passive needs past participle: celebrated.'],['The monument built in 1500.','The monument was built in 1500.','Past passive = was/were + participle.'],['People is spoken English.','English is spoken by people.','The object becomes the subject in passive.'],['Minority languages must protected.','Minority languages must be protected.','After modal: must + be + participle.'],['The story was wrote in English.','The story was written in English.','Past participle of write = written.'],['Customs is passed down.','Customs are passed down.','Customs = plural.'],['Culture should respected.','Culture should be respected.','Modal passive: should + be + participle.'],['The ruins were discover.','The ruins were discovered.','Past participle: discovered.']
+];
+function save(){localStorage.setItem('cc_score',score);localStorage.setItem('cc_streak',streak);localStorage.setItem('cc_attempts',attempts);localStorage.setItem('cc_mistakes',JSON.stringify(mistakes.slice(-80)));}
+function update(){document.getElementById('score').textContent=score;document.getElementById('streak').textContent=streak;document.getElementById('attempts').textContent=attempts;let lvl='Starter'; if(score>300)lvl='Training Hard'; if(score>800)lvl='B1 Ready'; if(score>1500)lvl='Exam Machine'; if(score>2500)lvl='10 Mode'; document.getElementById('level').textContent=lvl;document.getElementById('bar').style.width=Math.min(100,score/25)+'%';save();}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)} function pick(a){return a[Math.floor(Math.random()*a.length)]} function norm(s){return (s||'').toLowerCase().trim().replace(/[.!?]/g,'').replace(/\s+/g,' ')}
+function goHome(){clearInterval(timerInt);document.getElementById('trainer').classList.add('hidden');document.getElementById('cheat').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
+function openMode(m){mode=m;document.getElementById('home').classList.add('hidden'); if(m==='cheatsheet'){showCheat();return;} document.getElementById('trainer').classList.remove('hidden');document.getElementById('timer').classList.add('hidden');examCount=0; if(m==='exam')startTimer(20*60); nextQuestion();}
+function title(){return {vocabMC:'🌍 Vocabulary Multiple Choice',vocabWrite:'✍️ Vocabulary Writing',gap:'🧩 Gap Fill',passiveMC:'⚡ Passive Voice Master',transform:'🔁 Transform to Passive',error:'🚨 Error Detector',mixed:'🔥 Mixed Fast Round',exam:'📝 Real Exam Mode',revenge:'♻️ Error Revenge'}[mode]}
+function setFB(html,cls='hint'){let f=document.getElementById('feedback');f.className='feedback '+cls;f.innerHTML=html}
+function award(ok,pts,explain,item){attempts++; if(ok){score+=pts;streak++;setFB('✅ <b>Correct!</b><br>'+explain,'correct')}else{streak=0;mistakes.push(item||current);setFB('❌ <b>Wrong.</b><br>'+explain,'wrong')} update();}
+function nextQuestion(){document.getElementById('modeTitle').textContent=title();document.getElementById('optionsBox').innerHTML='';document.getElementById('inputBox').classList.add('hidden');document.getElementById('writingBox').classList.add('hidden');setFB('Responde y mira el feedback.','hint'); if(mode==='vocabMC')qVocabMC(); if(mode==='vocabWrite')qVocabWrite(); if(mode==='gap')qGap(); if(mode==='passiveMC')qPassiveMC(); if(mode==='transform')qTransform(); if(mode==='error')qError(); if(mode==='mixed')qMixed(); if(mode==='exam')qExam(); if(mode==='revenge')qRevenge();}
+function optionButtons(opts,correct,explain,pts=10){document.getElementById('optionsBox').innerHTML=opts.map((o,i)=>`<button onclick="award(${i===correct},${pts},\`${explain.replace(/`/g,'')}\`,current)">${o}</button>`).join('');}
+function qVocabMC(){let v=pick(vocab);current={type:'vocab',v};let opts=shuffle([v[1],...shuffle(vocab.filter(x=>x!==v)).slice(0,3).map(x=>x[1])]);document.getElementById('qBox').innerHTML=`<span class="tag pill">${v[2]}</span><br>¿Qué significa <b>${v[0]}</b>?<br><span class="small">Pronunciación: ${v[3]} · Ejemplo: ${v[4]}</span>`;optionButtons(opts,opts.indexOf(v[1]),`<b>${v[0]}</b> = ${v[1]}.<br>Example: ${v[4]}`,10)}
+function qVocabWrite(){let v=pick(vocab);current={type:'vocabWrite',v};document.getElementById('qBox').innerHTML=`Traduce al inglés: <b>${v[1]}</b><br><span class="small">Categoría: ${v[2]}</span>`;document.getElementById('inputBox').classList.remove('hidden');document.getElementById('answerInput').value='';document.getElementById('answerInput').dataset.answer=v[0];document.getElementById('answerInput').dataset.explain=`Respuesta: <b>${v[0]}</b><br>Pronunciación: ${v[3]}<br>Example: ${v[4]}`;}
+function qGap(){let g=pick(gaps);current={type:'gap',g};document.getElementById('qBox').innerHTML=`Completa la frase:<br><b>${g[0]}</b><br><span class="small">Pista: ${g[2]}</span>`;document.getElementById('inputBox').classList.remove('hidden');document.getElementById('answerInput').value='';document.getElementById('answerInput').dataset.answer=g[1];document.getElementById('answerInput').dataset.explain=`La respuesta correcta es <b>${g[1]}</b> (${g[2]}).`;}
+function checkInput(){let inp=document.getElementById('answerInput');let ok=norm(inp.value)===norm(inp.dataset.answer);award(ok,15,inp.dataset.explain,current)}
+function qPassiveMC(){let b=pick(passiveBases), type=Math.floor(Math.random()*4);current={type:'passiveMC',b}; if(type===0){document.getElementById('qBox').innerHTML=`Elige la frase en pasiva:<br><span class="small">Activa: ${b[0]}</span>`;let opts=shuffle([b[1],b[0],b[1].replace(/ is | are | was | were /,' '),b[1].replace(/ are /,' is ').replace(/ is /,' are ')]);optionButtons(opts,opts.indexOf(b[1]),`Passive voice = be + past participle.<br><b>${b[1]}</b>`,15)} else if(type===1){let subject=b[1].split(' ').slice(0, b[1].indexOf(' is ')>-1?b[1].split(' ').indexOf('is'):b[1].split(' ').indexOf('are')).join(' ');let correct=b[1].includes(' are ')?'are':b[1].includes(' were ')?'were':b[1].includes(' was ')?'was':'is';document.getElementById('qBox').innerHTML=`Completa:<br><b>${b[1].replace(' '+correct+' ',' _____ ')}</b>`;optionButtons(['is','are','was','were','be'],['is','are','was','were','be'].indexOf(correct),`Correcto: <b>${b[1]}</b>`,15)} else if(type===2){document.getElementById('qBox').innerHTML=`¿Cuál es la fórmula de la passive voice?`;let opts=['subject + be + past participle','subject + have + infinitive','subject + will + gerund','subject + do + verb'];optionButtons(opts,0,'La fórmula es <b>subject + be + past participle</b>.',12)} else {document.getElementById('qBox').innerHTML=`Elige el participio correcto de <b>${b[2]}</b>:`;let opts=shuffle([b[3],b[2]+'ing',b[2],b[2]+'s']);optionButtons(opts,opts.indexOf(b[3]),`El participio correcto es <b>${b[3]}</b>.`,12)}}
+function qTransform(){let b=pick(passiveBases);current={type:'transform',b};document.getElementById('qBox').innerHTML=`Transforma a pasiva:<br><b>${b[0]}</b>`;document.getElementById('inputBox').classList.remove('hidden');document.getElementById('answerInput').value='';document.getElementById('answerInput').dataset.answer=b[1];document.getElementById('answerInput').dataset.explain=`Respuesta modelo:<br><b>${b[1]}</b><br>Recuerda: el objeto pasa a sujeto + be + participio.`;}
+function qError(){let e=pick(errors);current={type:'error',e};document.getElementById('qBox').innerHTML=`Corrige el error:<br><b class="wrong">${e[0]}</b>`;document.getElementById('inputBox').classList.remove('hidden');document.getElementById('answerInput').value='';document.getElementById('answerInput').dataset.answer=e[1];document.getElementById('answerInput').dataset.explain=`Corrección:<br><b>${e[1]}</b><br>${e[2]}`;}
+function qMixed(){let modes=['vocabMC','vocabWrite','gap','passiveMC','transform','error'];let old=mode;mode=pick(modes);nextQuestion();mode=old;document.getElementById('modeTitle').textContent='🔥 Mixed Fast Round'}
+function qExam(){examCount++; if(examCount>30){document.getElementById('qBox').innerHTML=`🏆 Examen terminado. Puntos actuales: ${score}.<br><span class="small">Haz otro examen completo para repetir.</span>`;document.getElementById('optionsBox').innerHTML='';return;} let modes=['vocabMC','vocabMC','gap','passiveMC','passiveMC','transform','error','vocabWrite'];let old=mode;mode=pick(modes);nextQuestion();mode=old;document.getElementById('modeTitle').textContent=`📝 Real Exam Mode · Pregunta ${examCount}/30`}
+function qRevenge(){if(!mistakes.length){document.getElementById('qBox').innerHTML='Todavía no hay errores guardados. Haz primero ejercicios.';return;} let m=pick(mistakes); if(m.type==='vocab'||m.type==='vocabWrite'){current=m;let v=m.v;document.getElementById('qBox').innerHTML=`ERROR REVENGE: ¿Qué significa <b>${v[0]}</b>?`;let opts=shuffle([v[1],...shuffle(vocab.filter(x=>x[0]!==v[0])).slice(0,3).map(x=>x[1])]);optionButtons(opts,opts.indexOf(v[1]),`Ahora sí: <b>${v[0]}</b> = ${v[1]}`,20)} else if(m.b){current=m;document.getElementById('qBox').innerHTML=`ERROR REVENGE: transforma a pasiva:<br><b>${m.b[0]}</b>`;document.getElementById('inputBox').classList.remove('hidden');document.getElementById('answerInput').value='';document.getElementById('answerInput').dataset.answer=m.b[1];document.getElementById('answerInput').dataset.explain=`Respuesta: <b>${m.b[1]}</b>`;} else if(m.e){current=m;document.getElementById('qBox').innerHTML=`ERROR REVENGE: corrige:<br><b>${m.e[0]}</b>`;document.getElementById('inputBox').classList.remove('hidden');document.getElementById('answerInput').value='';document.getElementById('answerInput').dataset.answer=m.e[1];document.getElementById('answerInput').dataset.explain=`Corrección: <b>${m.e[1]}</b><br>${m.e[2]}`;} else {qVocabMC()}}
+function startTimer(sec){clearInterval(timerInt);timeLeft=sec;document.getElementById('timer').classList.remove('hidden');timerInt=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(timeLeft<=0){clearInterval(timerInt);setFB('⏰ Tiempo terminado. Revisa errores y repite examen.','wrong')}},1000)}
+function showCheat(){document.getElementById('cheat').classList.remove('hidden');document.getElementById('vocabList').innerHTML=vocab.map(v=>`<span class="tag">${v[0]} = ${v[1]}</span>`).join(' ')}
+update();
+</script>
+</body>
+</html>
